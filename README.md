@@ -6,17 +6,14 @@
 
 This project implements a smart garden system utilizing Edge AI directly on an ESP32 microcontroller. By leveraging TensorFlow Lite and the Eloquent TinyML library, the system performs real-time inference to autonomously manage a garden environment based on multi-modal sensor inputs. 
 
-## Key Features
+## Key Features & Technical Competencies
 
-* **Edge AI Inference**: Designed and deployed a TensorFlow Lite model directly on the ESP32 microcontroller using the Eloquent TinyML library. Achieved real-time inference (~microseconds per cycle) utilizing only a 50KB SRAM arena, demonstrating a practical application of Edge AI and model deployment on constrained embedded hardware.
-* **Model Training & Quantization**: Trained a neural network (Dense layers + Sigmoid output) using Python and Keras. Successfully converted and quantized the model into the TFLite FlatBuffer format (`model_data_len = 3048 bytes`) for deployment, showcasing hands-on experience with model quantization techniques.
-* **Data Preprocessing Pipeline**: Implemented Z-score normalization for 5 distinct sensor inputs (soil moisture, temperature, humidity, rain, light) using manually pre-computed `mean[]` and `scale[]` arrays, ensuring robust ML data preprocessing directly on the MCU.
-* **Dual-Core FreeRTOS Architecture**: Architected a multi-tasking FreeRTOS system utilizing both ESP32 cores:
-  * **Core 1**: Dedicated to high-priority AI inference and sensor reading.
-  * **Core 0**: Handles UART communication and IoT dashboard synchronization (via Blynk).
-* **Sensor Data Pipeline**: Collected and processed multi-modal sensor data from various components (DHT11, capacitive soil sensor, rain sensor, photoresistor). This included raw ADC-to-percentage mapping and cross-sensor synchronization.
-* **Autonomous Control System (AUTO/MANUAL)**: Built a versatile control system. In AUTO mode, the AI model evaluates environmental conditions and outputs a confidence score (0–1) to autonomously actuate the water pump, roof servo, and grow lights.
-* **Distributed Embedded System**: Established reliable communication between two ESP32 boards over UART using a structured protocol (`DATA:...` / `SET:...`) to effectively separate AI processing workloads from IoT connectivity tasks.
+* **Edge AI & Embedded Machine Learning**: Demonstrated practical experience deploying ML models in complex, constrained embedded environments. Successfully trained, quantized, and deployed a TensorFlow Lite model directly on an ESP32 microcontroller, achieving real-time inference (~microseconds per cycle).
+* **Model Quantization & Hardware Deployment**: Deep understanding of Edge AI optimization. Trained a neural network using Python and Keras, then successfully converted and **quantized the model** into the TFLite FlatBuffer format (`model_data_len = 3048 bytes`) to run within a strict 50KB SRAM arena. This foundational experience in model optimization is directly applicable to deploying models on advanced edge hardware like **Nvidia Jetson**.
+* **Complex Embedded Systems & Middleware**: Architected a multi-tasking, dual-core system using **FreeRTOS** as a robust middleware. Core 1 is dedicated to high-priority AI inference and sensor pipelines, while Core 0 handles asynchronous IoT communications. This RTOS-based architecture and task synchronization mirrors the design principles found in complex robotics systems and middleware platforms like **ROS/ROS2**.
+* **Data Preprocessing & Sensor Fusion**: Implemented Z-score normalization for 5 distinct sensor inputs directly on the MCU. Processed multi-modal sensor data (DHT11, soil, rain, light), effectively handling real-world noise and cross-sensor synchronization—essential skills for robotics and simulation environments.
+* **Autonomous Control System**: Built a versatile state machine. In AUTO mode, the AI model evaluates environmental conditions and outputs a confidence score (0–1) to autonomously actuate the water pump, roof servo, and grow lights.
+* **Distributed System Architecture**: Established reliable communication between two ESP32 boards over UART using a structured protocol (`DATA:...` / `SET:...`) to effectively separate AI processing workloads from connectivity tasks, a common architectural pattern in modular robotics.
 
 ## Hardware & Sensors
 
